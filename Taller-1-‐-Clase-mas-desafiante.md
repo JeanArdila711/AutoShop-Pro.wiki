@@ -18,21 +18,19 @@ La creación de órdenes de trabajo implicaba validar vehículo y propietario, a
 
 ```python
 # services/work_order_service.py
-def crear_work_order(self, datos):
-    # Obtener predicciones usando Factory
-    predicciones = self.predictor.obtener_predicciones(vehiculo)
+class CrearWorkOrderView(View):
+    """Vista que maneja GET y POST para crear órdenes"""
     
-    # Asignar mecánico con algoritmo de scoring
-    mecanico = self._asignar_mejor_mecanico(especialidad)
-    
-    # Construir orden con Builder (Fluent Interface)
-    work_order = (WorkOrderBuilder()
-                  .para_vehiculo(datos['vehiculo_id'])
-                  .del_propietario(datos['propietario_id'])
-                  .con_problema(datos['descripcion_problema'])
-                  .con_kilometraje(datos['odometer_km'])
-                  .asignar_mecanico(mecanico)
-                  .build())
-    
-    work_order.save()
-    return work_order, predicciones
+    def get(self, request):
+        """Muestra el formulario"""
+        vehiculos = Vehicle.objects.all()
+        propietarios = Owner.objects.all()
+        ordenes = WorkOrder.objects.all().order_by('-fecha_ingreso')[:5]
+        
+        context = {
+            'vehiculos': vehiculos,
+            'propietarios': propietarios,
+            'ordenes': ordenes
+        }
+        
+        return render(request, 'workorders/crear_orden.html', context)
