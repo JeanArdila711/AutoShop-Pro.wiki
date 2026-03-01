@@ -1,10 +1,5 @@
 # AutoShop Pro — Wiki del Proyecto
 
-> Este documento contiene el contenido para la Wiki de GitHub del proyecto.
-> Copiar cada sección como una página independiente del Wiki.
-
----
-
 ## Página 1: Estructura de Carpetas
 
 ### Justificación Arquitectónica
