@@ -58,79 +58,8 @@ AutoShop-Pro/
 
 ### Flujo completo del POST /workorders/api/ordenes/
 
-```mermaid
-sequenceDiagram
-    actor Cliente as Cliente (Frontend/Postman)
-    participant API as CrearOrdenAPIView
-    participant SER as OrdenTrabajoInputSerializer
-    participant SVC as WorkOrderService
-    participant BLD as WorkOrderBuilder
-    participant PF as PredictorFactory
-    participant NF as NotificacionFactory
-    participant DB as Base de Datos
+<img width="8192" height="4251" alt="Untitled diagram-2026-03-02-021244" src="https://github.com/user-attachments/assets/aaa0d044-6bd2-4290-9bc7-911a8e60f944" />
 
-    Cliente->>API: POST /workorders/api/ordenes/ {JSON}
-
-    Note over API: 1. Validar SINTAXIS
-    API->>SER: is_valid(data)
-    alt Datos inválidos
-        SER-->>API: errors
-        API-->>Cliente: 400 Bad Request
-    end
-    SER-->>API: validated_data
-
-    Note over API: 2. Delegar al Service Layer
-    API->>SVC: crear_work_order(datos)
-
-    Note over SVC: 3. Buscar entidades
-    SVC->>DB: Vehicle.objects.get(id)
-    alt Vehículo no existe
-        DB-->>SVC: DoesNotExist
-        SVC-->>API: raise DoesNotExist
-        API-->>Cliente: 404 Not Found
-    end
-    DB-->>SVC: vehiculo
-
-    SVC->>DB: Owner.objects.get(id)
-    DB-->>SVC: propietario
-
-    Note over SVC: 4. Predicciones
-    SVC->>PF: crear_predictor()
-    PF-->>SVC: predictor (Mock o Real)
-    SVC->>SVC: predictor.obtener_predicciones(vehiculo)
-
-    Note over SVC: 5. Asignar mecánico
-    SVC->>DB: Mechanic.objects.filter(disponible=True)
-    alt No hay mecánicos
-        DB-->>SVC: QuerySet vacío
-        SVC-->>API: raise ValueError
-        API-->>Cliente: 409 Conflict
-    end
-    DB-->>SVC: mecánicos disponibles
-    SVC->>SVC: _asignar_mejor_mecanico(especialidad)
-
-    Note over SVC: 6. Construir con Builder
-    SVC->>BLD: WorkOrderBuilder()
-    SVC->>BLD: .para_vehiculo(id).del_propietario(id)
-    SVC->>BLD: .con_problema(desc).con_kilometraje(km)
-    SVC->>BLD: .asignar_mecanico(mec).build()
-    BLD-->>SVC: work_order (sin guardar)
-
-    Note over SVC: 7. Persistir
-    SVC->>DB: work_order.save()
-    SVC->>DB: mecanico.save() (actualizar carga)
-
-    Note over SVC: 8. Notificar
-    SVC->>NF: crear_notificador()
-    NF-->>SVC: notificador (Consola o Email)
-    SVC->>SVC: notificador.enviar(propietario, asunto, mensaje)
-
-    SVC-->>API: (work_order, predicciones)
-
-    Note over API: 9. Serializar salida
-    API->>API: OrdenTrabajoOutputSerializer(work_order)
-    API-->>Cliente: 201 Created {JSON}
-```
 
 ### Explicación del flujo
 
