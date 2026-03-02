@@ -58,7 +58,7 @@ AutoShop-Pro/
 
 ### Flujo completo del POST /workorders/api/ordenes/
 
-<img width="2000" height="650" alt="Untitled diagram-2026-03-02-021244" src="https://github.com/user-attachments/assets/aaa0d044-6bd2-4290-9bc7-911a8e60f944" />
+<img width="2000" height="350" alt="Untitled diagram-2026-03-02-021244" src="https://github.com/user-attachments/assets/aaa0d044-6bd2-4290-9bc7-911a8e60f944" />
 
 
 ### Explicación del flujo
