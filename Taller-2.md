@@ -2,10 +2,6 @@
 
 ## 2.1 Matriz de Decisión y Selección
 
-No todo debe ser un microservicio. A continuación se evalúan las funcionalidades del sistema usando una matriz de decisión considerando **Frecuencia de Cambio**, **Consumo de Recursos** y **Acoplamiento**.
-
-### Preguntas de Evaluación
-
 **¿El módulo requiere actualizaciones constantes (Frecuencia de Cambio)?**
 
 La mayoría de módulos como `Propietario`, `Vehículo` y `Mecánico` son estables y raramente cambian. `OrdenTrabajo` sí cambia con frecuencia porque el flujo de trabajo del taller evoluciona (nuevos estados, reglas de negocio). `ComponentePredictivo` tiene frecuencia media: los modelos estadísticos y umbrales de fallo pueden ajustarse conforme se recolectan más datos, pero no de forma diaria.
