@@ -53,3 +53,29 @@ server {
     }
 }
 ```
+
+---
+
+### Diagrama de la Nueva Arquitectura
+
+```mermaid
+graph TD
+    Cliente["🌐 Cliente HTTP"]
+    Cliente --> Nginx["Nginx :80\nReverse Proxy / Strangler"]
+
+    Nginx -->|"GET/POST /api/v1/*\nRutas legadas"| Django["Django :8000\nMonolito AutoShop-Pro"]
+    Nginx -->|"POST /api/v2/predictivo/*\nFuncionalidad estrangulada"| Flask["Flask :5000\nMicroservicio ComponentePredictivo"]
+
+    Django --> DB[("SQLite\nBase de Datos")]
+    Flask -. "Stateless — solo recibe\nvehiculo_id y km_actuales" .- Flask
+
+    style Nginx fill:#f5a623,color:#000
+    style Flask fill:#4CAF50,color:#fff
+    style Django fill:#2196F3,color:#fff
+    style DB fill:#9E9E9E,color:#fff
+```
+
+**Impacto esperado en el sistema:**
+- El hilo principal de Django ya **no se bloquea** con los cálculos estadísticos pesados.
+- El microservicio Flask puede **escalar independientemente** si la carga predictiva aumenta.
+- El monolito sigue funcionando sin cambios en `/api/v1/` — cumpliendo el Strangler Pattern: migración gradual sin interrupción del servicio.
